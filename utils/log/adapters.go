@@ -1,6 +1,7 @@
 package log
 
 import (
+	"io"
 	"log"
 	"strings"
 )
@@ -13,12 +14,10 @@ type errWriter struct {
 	logger ErrorLogger
 }
 
-type nullWriter struct{}
-
 // SafeLog адаптер возвращающий "null" логер, если логер не определен.
 func SafeLog(logger Logger) Logger {
 	if logger == nil {
-		return log.New(nullWriter{}, "", 0)
+		return log.New(io.Discard, "", 0)
 	}
 	return logger
 }
@@ -44,10 +43,5 @@ func (w stdWriter) Write(p []byte) (int, error) {
 // Write передаёт сообщение в журнал ошибок без завершающего перевода строки.
 func (w errWriter) Write(p []byte) (int, error) {
 	w.logger.Error(strings.TrimSuffix(string(p), "\n"))
-	return len(p), nil
-}
-
-// Write передаёт сообщение "в никуда".
-func (w nullWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
