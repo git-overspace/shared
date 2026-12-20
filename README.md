@@ -3,6 +3,7 @@
 Репозиторий содержит пакеты общего кода проектов OverSpace.
 
 * [`lifecycle`](./lifecycle/README.md) — интерфейс остановки компонентов.
+* [`lifecycle/service`](./lifecycle/service/README.md) — запуск, остановка и перезапуск управляемых компонентов.
 * [`proxy/server`](./proxy/server/README.md) — основной сервер приложения.
 * [`proxy/simple`](./proxy/simple/README.md) — простой обработчик HTTP-прокси и пример сервера.
 * [`proxy/handlers/forward`](./proxy/handlers/forward/README.md) — пересылка HTTP-запросов и WebSocket Upgrade.
